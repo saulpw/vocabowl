@@ -11,7 +11,7 @@ its [Hacker News thread](https://news.ycombinator.com/item?id=48598586).
 
 ## What's different from the original
 
-- **One action per word.** Pick with the keyboard (`1`–`4` / `A`–`D`) and press `Enter`,
+- **One action per word.** Pick with the keyboard (`1`–`4`, labelled to match) and press `Enter`,
   or just **double-click** an answer. No separate *Check* then *Continue* — submit reveals
   the answer briefly and auto-advances. (Original needed three clicks per word.)
 - **Honest maths.** The five frequency bands sum to exactly **100,000**, so a perfect run

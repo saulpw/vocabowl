@@ -8,7 +8,7 @@ const app = document.getElementById("app");
 const LS_BEST = "vocabowl.best";
 const LS_MASTERED = "vocabowl.mastered";
 const REVEAL_MS = 1300;
-const LETTERS = ["A", "B", "C", "D"];
+const LABELS = ["1", "2", "3", "4"];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- persistence ---------- */
@@ -131,11 +131,11 @@ function renderQuiz() {
         <div class="options" id="options">
           ${q.options.map((opt, i) => `
             <button class="opt" data-i="${i}">
-              <span class="badge">${LETTERS[i]}</span><span>${esc(opt)}</span>
+              <span class="badge">${LABELS[i]}</span><span>${esc(opt)}</span>
             </button>`).join("")}
         </div>
-        <p class="hint"><kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to pick ·
-          <kbd>Enter</kbd> to submit · double-click an answer to do both</p>
+        <p class="hint"><kbd>1</kbd>–<kbd>4</kbd> to pick · <kbd>Enter</kbd> to submit ·
+          or double-click an answer to do both</p>
       </div>
       <div class="qfoot" id="foot"></div>
     </section>`;
@@ -339,7 +339,6 @@ document.addEventListener("keydown", (e) => {
   // letter or digit selects (and a repeat-press / Enter submits)
   let idx = null;
   if (/^[1-4]$/.test(key)) idx = +key - 1;
-  else if (/^[a-d]$/.test(key)) idx = key.charCodeAt(0) - 97;
   const q = state.run[state.idx];
 
   if (idx != null && idx < q.options.length) {

@@ -30,7 +30,8 @@ its [Hacker News thread](https://news.ycombinator.com/item?id=48598586).
 It's just files — open `index.html`, or:
 
 ```sh
-python3 -m http.server 8000   # then visit http://localhost:8000
+make dev                      # serves on http://localhost:8000 (PORT=… to override)
+# or: python3 -m http.server 8000
 ```
 
 ## Deploy

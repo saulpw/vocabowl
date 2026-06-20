@@ -101,8 +101,7 @@ function renderStart() {
       <div class="feats">
         <span>⌨️ Keyboard-friendly</span><span>🔒 Private &amp; offline</span><span>🥣 No sign-up</span>
       </div>
-      <p class="credit">Inspired by the original <em>VocabOwl</em> and the
-        <em>Hannah Fry &amp; Michael Stevens</em> vocabulary chatter. Rebuilt, de-slopped, keyboard-first.</p>
+      <p class="credit">Inspired by <a href="https://vocabowl-870366514258.us-west1.run.app/">VocabOwl</a> which was itself inspired by <em>Hannah Fry &amp; Michael Stevens</em> talking on a podcast. Rebuilt and improved, keyboard-first.</p>
     </section>`;
   app.querySelectorAll(".length").forEach((el) => {
     el.onclick = () => startGame(+el.dataset.n);

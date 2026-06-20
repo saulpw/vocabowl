@@ -1,0 +1,20 @@
+name: Deploy to Netlify
+
+# Push-to-deploy: every push to the default branch publishes the static site
+# to the Netlify site. Requires repo secret NETLIFY_AUTH_TOKEN.
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          SITE_ID: 511f9435-a078-43ed-8419-79a21971a551
+        run: |
+          npx --yes netlify-cli@17 deploy --prod --dir . --site "$SITE_ID"

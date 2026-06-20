@@ -33,33 +33,33 @@ export function estimate(levelScores, perLevel = QUESTIONS_PER_LEVEL) {
 
 // One-line summary, tiered. Light, British-flavoured, encouraging.
 export function feedbackLine(words) {
-  if (words < 12000)  return "A grand start — the whole bowl of English is yours to ladle.";
-  if (words < 30000)  return "Tidy work. You'd hold your own at any dinner party.";
-  if (words < 55000)  return "Impressive. You likely know what an aglet is without peeking.";
-  if (words < 80000)  return "Formidable. A walking thesaurus with a hearty appetite for words.";
-  return "Extraordinary. One suspects you've been quietly eating dictionaries.";
+  if (words < 12000)  return "A solid start, with plenty of room to grow.";
+  if (words < 30000)  return "Good range — comfortable in everyday reading and conversation.";
+  if (words < 55000)  return "Strong. You reach well past the common words.";
+  if (words < 80000)  return "Impressive — a wide, well-stocked vocabulary.";
+  return "Exceptional — among the broadest vocabularies we measure.";
 }
 
 // The end-screen "verdict" — generated locally (no AI, no network). Tiered.
 export function verdict(words) {
   if (words < 12000) return {
-    profile: "A curious and growing palate for language — every word here is a fresh ingredient waiting to be tasted.",
-    study: "Read widely and often; a daily word with your morning tea works wonders.",
+    profile: "A curious, growing vocabulary with lots of headroom — every new word counts.",
+    study: "Read widely and often; learning a word a day adds up quickly.",
   };
   if (words < 30000) return {
-    profile: "A dependable, well-stocked vocabulary that serves you nicely in work and conversation alike.",
-    study: "Branch into a good novel or two; the longer the sentences, the richer the broth.",
+    profile: "A dependable, well-rounded vocabulary that serves you in work and conversation.",
+    study: "Branch into longer-form writing — novels and essays stretch your range.",
   };
   if (words < 55000) return {
-    profile: "A genuine word-lover with range — you reach past the obvious and rather enjoy doing so.",
-    study: "A dose of P.G. Wodehouse and the odd cryptic crossword will keep the edge keen.",
+    profile: "A broad vocabulary with real range; you reach past the obvious comfortably.",
+    study: "Keep feeding it — varied reading and the odd crossword keep it sharp.",
   };
   if (words < 80000) return {
-    profile: "A connoisseur of fine words, comfortable in the company of the elegant and the arcane.",
-    study: "Dabble in etymology — knowing a word's roots is half the joy of knowing the word.",
+    profile: "An extensive vocabulary, at ease with elegant and uncommon words alike.",
+    study: "Etymology pays off — a word's roots help you place new ones.",
   };
   return {
-    profile: "A true lexical gourmand. You don't merely know words; you appear to collect them like rare spices.",
-    study: "Frankly, you might consider writing the next dictionary rather than reading one.",
+    profile: "An exceptional vocabulary — unusually wide and deep.",
+    study: "At this point you're as likely to define a word as to look one up.",
   };
 }

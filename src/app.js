@@ -200,10 +200,10 @@ function advance() {
   else renderQuiz();
 }
 
-const GOOD = ["Quite right.", "Delicious.", "Spot on.", "Well savoured.", "A fine pick.",
-  "Top of the bowl.", "Nicely done.", "Bang on."];
-const BAD = ["Not that one.", "A valiant taste.", "Alas, no.", "Wide of the mark.",
-  "Good guess, though.", "So close.", "Better luck next word.", "Nearly."];
+const GOOD = ["Correct.", "Right.", "Spot on.", "Exactly.", "Nicely done.",
+  "That's the one.", "Well judged.", "Yes, correct."];
+const BAD = ["Not quite.", "Incorrect.", "Not that one.", "Close, but no.",
+  "Afraid not.", "Wide of the mark.", "Just missed it.", "Not this time."];
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- result screen ---------- */
@@ -228,7 +228,7 @@ function finish() {
         </div>
         <div class="result-body stack">
           <p class="verdict-line">“${feedbackLine(words)}”</p>
-          ${state.newMastered ? `<div class="note">🥣 You added ${state.newMastered} new word${state.newMastered > 1 ? "s" : ""} to your bowl!</div>` : ""}
+          ${state.newMastered ? `<div class="note">You mastered ${state.newMastered} new word${state.newMastered > 1 ? "s" : ""}.</div>` : ""}
           <div class="card-tint a">
             <h4>The verdict</h4><p>${esc(v.profile)}</p>
           </div>
@@ -252,10 +252,12 @@ function finish() {
             <details>
               <summary>Review ${misses.length} word${misses.length > 1 ? "s" : ""} you missed</summary>
               ${misses.map((m) => `<div class="miss">
-                <span class="w">${esc(m.word)}</span> — <span class="d">${esc(m.correct)}</span>
+                <a class="w" href="https://en.wiktionary.org/wiki/${encodeURIComponent(m.word.toLowerCase())}#English"
+                   target="_blank" rel="noopener noreferrer">${esc(m.word)}</a>
+                — <span class="d">${esc(m.correct)}</span>
               </div>`).join("")}
             </details>
-          </div>` : `<div class="note">Flawless — not a single word missed. 🏆</div>`}
+          </div>` : `<div class="note">Flawless — not a single word missed.</div>`}
           <div class="lifetime">Lifetime words mastered: ${mastered.size.toLocaleString()}</div>
         </div>
       </div>
@@ -311,7 +313,7 @@ function openMethodology() {
           <li>It's a quick taste test, not a lab measurement — stratified sampling is a rough heuristic.</li>
           <li>Four choices means a lucky guess can land 1-in-4; treat the figure as a fun ballpark.</li>
           <li>Definitions were re-curated and answer lengths balanced, so picking the longest option
-            no longer helps you cheat. 🙂</li>
+            no longer helps you cheat.</li>
         </ul>
         <p class="credit">Concept inspired by the original <em>VocabOwl</em> and popular vocabulary-size chatter
           from Prof. Hannah Fry &amp; Michael Stevens.</p>

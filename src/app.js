@@ -142,7 +142,8 @@ function renderQuiz() {
   const opts = [...app.querySelectorAll(".opt")];
   opts.forEach((el) => {
     const i = +el.dataset.i;
-    el.onclick = () => select(i);
+    // tap to select; tap the selected option again (or double-click) to submit
+    el.onclick = () => { if (state.selected === i && !state.locked) submit(); else select(i); };
     el.ondblclick = () => { select(i); submit(); };
   });
 }
@@ -177,6 +178,7 @@ function submit() {
   });
 
   const phrase = isRight ? pick(GOOD) : pick(BAD);
+  const last = state.idx + 1 >= state.run.length;
   app.querySelector("#foot").innerHTML = `
     <div class="feedback ${isRight ? "ok" : "no"}">
       <span class="mark">${isRight ? "✓" : "✕"}</span>
@@ -184,7 +186,9 @@ function submit() {
         <span>${phrase}</span>
         ${isRight ? "" : `<br><span class="meaning">${esc(q.word)}: ${esc(q.correct)}</span>`}
       </span>
-    </div>`;
+    </div>
+    <button class="btn next ${isRight ? "green" : ""}" id="next">${last ? "See results" : "Next"} →</button>`;
+  app.querySelector("#next").onclick = advance;
 
   if (!reduceMotion) timer = setTimeout(advance, REVEAL_MS);
 }
@@ -311,8 +315,9 @@ function openMethodology() {
         <ul>
           <li>It's a quick taste test, not a lab measurement — stratified sampling is a rough heuristic.</li>
           <li>Four choices means a lucky guess can land 1-in-4; treat the figure as a fun ballpark.</li>
-          <li>Definitions were re-curated and answer lengths balanced, so picking the longest option
-            no longer helps you cheat.</li>
+          <li>Definitions were re-curated and answer lengths rebalanced, so always picking the
+            longest option now scores about 67% — down from roughly 80% in the original, though
+            not zero.</li>
         </ul>
         <p class="credit">Concept inspired by the original <em>VocabOwl</em> and popular vocabulary-size chatter
           from Prof. Hannah Fry &amp; Michael Stevens.</p>

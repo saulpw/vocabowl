@@ -17,8 +17,9 @@ its [Hacker News thread](https://news.ycombinator.com/item?id=48598586).
 - **Honest maths.** The five frequency bands sum to exactly **100,000**, so a perfect run
   reads `100,000` instead of the original's 85,000-under-a-171,476-headline mismatch.
 - **De-slopped word bank.** Circular definitions (e.g. *lethargic = "affected by lethargy"*)
-  rewritten; answer lengths rebalanced so **picking the longest option no longer works**
-  (it scored ~80% in the original); the "semicolon = correct" tell removed.
+  rewritten; answer lengths rebalanced so **picking the longest option is far less reliable** —
+  an always-longest guess now scores ~67%, down from ~80% in the original (no correct answer is
+  more than 7 characters longer than its longest distractor); the "semicolon = correct" tell removed.
 - **End-of-test review** of every word you missed, with its correct meaning.
 - **No AI / no API key.** The original's only live dependency was one Gemini call for the
   end-screen blurb; that's now generated locally.

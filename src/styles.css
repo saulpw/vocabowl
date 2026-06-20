@@ -168,7 +168,8 @@ body {
 }
 
 /* feedback banner (reveal) */
-.qfoot { padding-top: 1rem; min-height: 4.2rem; }
+.qfoot { padding-top: 1rem; min-height: 7.5rem; display: flex; flex-direction: column; gap: .6rem; }
+.btn.next { letter-spacing: .03em; }
 .feedback {
   border-radius: 14px; padding: .85rem 1rem; display: flex; align-items: center; gap: .7rem;
   font-weight: 800; animation: rise .25s ease;

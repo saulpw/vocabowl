@@ -1,6 +1,6 @@
 import { BANK } from "./questions.js";
 import {
-  LEVELS, QUESTIONS_PER_LEVEL, TOTAL_WORDS,
+  LEVELS, QUESTIONS_PER_LEVEL, TOTAL_WORDS, LENGTHS,
   estimate, feedbackLine, verdict,
 } from "./scoring.js";
 
@@ -37,12 +37,12 @@ let mastered = loadMastered();
 let state = null;
 let timer = null;
 
-function buildRun() {
+function buildRun(perLevel) {
   const run = [];
   for (const lvl of LEVELS) {
     const fresh = BANK[lvl.id].filter((q) => !mastered.has(q.word));
-    const pool = fresh.length >= QUESTIONS_PER_LEVEL ? fresh : BANK[lvl.id];
-    const pick = shuffle(pool.slice()).slice(0, QUESTIONS_PER_LEVEL);
+    const pool = fresh.length >= perLevel ? fresh : BANK[lvl.id];
+    const pick = shuffle(pool.slice()).slice(0, perLevel);
     for (const q of pick) {
       const options = shuffle([q.correct, ...q.distractors]);
       run.push({
@@ -54,11 +54,12 @@ function buildRun() {
   return run;
 }
 
-function startGame() {
+function startGame(perLevel = QUESTIONS_PER_LEVEL) {
   clearTimeout(timer);
   state = {
     screen: "quiz",
-    run: buildRun(),
+    perLevel,
+    run: buildRun(perLevel),
     idx: 0,
     selected: null,
     locked: false,
@@ -87,17 +88,25 @@ function renderStart() {
         ${best ? chip("Best estimate", best.toLocaleString()) : ""}
         ${total ? chip("Words mastered", total.toLocaleString()) : ""}
       </div>
-      <div class="stack" style="width:100%">
-        <button class="btn" id="start">Taste my vocabulary</button>
-        <button class="btn ghost" id="how">How does this work?</button>
+      <div class="lengths" id="lengths">
+        ${LENGTHS.map((l) => `
+          <button class="length ${l.total === 100 ? "feature" : ""}" data-n="${l.perLevel}">
+            <span class="n">${l.total}</span>
+            <span class="lab">${l.label}</span>
+            <span class="sub">${l.note}</span>
+          </button>`).join("")}
       </div>
+      <p class="muted" style="font-size:.72rem;margin:0">Pick a length — fewer words is quicker but a rougher estimate.</p>
+      <button class="btn ghost" id="how">How does this work?</button>
       <div class="feats">
         <span>⌨️ Keyboard-friendly</span><span>🔒 Private &amp; offline</span><span>🥣 No sign-up</span>
       </div>
       <p class="credit">Inspired by the original <em>VocabOwl</em> and the
         <em>Hannah Fry &amp; Michael Stevens</em> vocabulary chatter. Rebuilt, de-slopped, keyboard-first.</p>
     </section>`;
-  app.querySelector("#start").onclick = startGame;
+  app.querySelectorAll(".length").forEach((el) => {
+    el.onclick = () => startGame(+el.dataset.n);
+  });
   app.querySelector("#how").onclick = openMethodology;
 }
 const chip = (k, v) => `<div class="chip"><div class="k">${k}</div><div class="v">${v}</div></div>`;
@@ -200,7 +209,7 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 /* ---------- result screen ---------- */
 function finish() {
   saveMastered(mastered);
-  const words = estimate(state.levelScores);
+  const words = estimate(state.levelScores, state.perLevel);
   const prevBest = loadBest();
   const isBest = words > prevBest;
   if (isBest) localStorage.setItem(LS_BEST, String(words));
@@ -230,11 +239,11 @@ function finish() {
             <h4>How you did, band by band</h4>
             ${LEVELS.map((lvl, i) => {
               const sc = state.levelScores[i];
-              const pct = Math.round((sc / QUESTIONS_PER_LEVEL) * 100);
+              const pct = Math.round((sc / state.perLevel) * 100);
               return `<div class="brow">
                 <span class="nm">${esc(lvl.name)}</span>
                 <span class="track"><i style="width:${pct}%"></i></span>
-                <span class="sc">${sc}/${QUESTIONS_PER_LEVEL}</span>
+                <span class="sc">${sc}/${state.perLevel}</span>
               </div>`;
             }).join("")}
           </div>
@@ -251,12 +260,15 @@ function finish() {
         </div>
       </div>
       <div class="stack" style="width:100%">
-        <button class="btn green" id="again">Taste again</button>
+        <button class="btn green" id="again">Taste ${state.run.length} again</button>
+        <button class="btn ghost" id="home">Pick a different length</button>
         <button class="btn ghost" id="how">How is this calculated?</button>
       </div>
     </section>`;
 
-  app.querySelector("#again").onclick = startGame;
+  const sameLength = state.perLevel;
+  app.querySelector("#again").onclick = () => startGame(sameLength);
+  app.querySelector("#home").onclick = renderStart;
   app.querySelector("#how").onclick = openMethodology;
   countUp(app.querySelector("#counter"), words);
 }
@@ -282,10 +294,11 @@ function openMethodology() {
       <header><h3>The recipe</h3><button class="x" aria-label="Close">✕</button></header>
       <div class="content">
         <h4>The bands</h4>
-        <p>We split English into five frequency bands and serve you ${QUESTIONS_PER_LEVEL} words from each —
-          100 in all. The bands are sized to add up to a round <b>${TOTAL_WORDS.toLocaleString()}</b>,
-          so a perfect run reads exactly that. (The number you'll see is an <em>estimate of your active
-          vocabulary</em>, not a count of every word in the dictionary.)</p>
+        <p>We split English into five frequency bands and serve you an equal slice from each — you pick a
+          total of ${LENGTHS.map((l) => l.total).join(", ")} words. The bands are sized to add up to a round
+          <b>${TOTAL_WORDS.toLocaleString()}</b>, so a perfect run reads exactly that, whatever length you
+          choose. (The number you'll see is an <em>estimate of your active vocabulary</em>, not a count of
+          every word in the dictionary. Fewer questions means a quicker but rougher estimate.)</p>
         <ul class="bands">
           ${LEVELS.map((l) => `<li><span>${l.id + 1}. ${esc(l.name)}</span><b>~${l.band.toLocaleString()}</b></li>`).join("")}
         </ul>

@@ -2,7 +2,15 @@
 // perfect run reads "100,000" and the headline claim and the result finally agree
 // (the original summed to 85,000 while claiming 171,476 — HN's "math" complaint).
 
-export const QUESTIONS_PER_LEVEL = 20;
+export const QUESTIONS_PER_LEVEL = 20; // default (Full = 100 / 5 bands)
+
+// Test lengths the player can pick. perLevel must divide evenly across the 5 bands
+// so the sample stays stratified. total = perLevel × LEVELS.length.
+export const LENGTHS = [
+  { total: 10,  perLevel: 2,  label: "Quick",    note: "~1 min · rough" },
+  { total: 30,  perLevel: 6,  label: "Standard", note: "~3 min" },
+  { total: 100, perLevel: 20, label: "Full",     note: "the full taste" },
+];
 
 export const LEVELS = [
   { id: 0, name: "Core Basics",  blurb: "Everyday words",        band: 6000  },
@@ -14,11 +22,11 @@ export const LEVELS = [
 
 export const TOTAL_WORDS = LEVELS.reduce((s, l) => s + l.band, 0); // 100,000
 
-// estimate = Σ (accuracy in band × band size)
-export function estimate(levelScores) {
+// estimate = Σ (accuracy in band × band size); perLevel = questions asked per band
+export function estimate(levelScores, perLevel = QUESTIONS_PER_LEVEL) {
   let total = 0;
   LEVELS.forEach((lvl, i) => {
-    total += (levelScores[i] / QUESTIONS_PER_LEVEL) * lvl.band;
+    total += (levelScores[i] / perLevel) * lvl.band;
   });
   return Math.round(total);
 }

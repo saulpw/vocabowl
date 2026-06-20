@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#e0762f"/>
+  <!-- steam -->
+  <g fill="none" stroke="#fbe7d3" stroke-width="3" stroke-linecap="round" opacity="0.9">
+    <path d="M26 17c-3-3 0-6-3-9"/>
+    <path d="M38 17c-3-3 0-6-3-9"/>
+  </g>
+  <!-- bowl -->
+  <path d="M12 30h40a20 20 0 0 1-40 0z" fill="#fff5ea"/>
+  <path d="M9 29h46a3 3 0 0 1 0 6H9a3 3 0 0 1 0-6z" fill="#fbe7d3"/>
+  <!-- letter tiles in the broth -->
+  <text x="22" y="44" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#c2611f">V</text>
+  <text x="31" y="46" font-family="Georgia, serif" font-size="9"  font-weight="700" fill="#b9923b">o</text>
+  <text x="38" y="44" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#3f9b6b">B</text>
+</svg>
